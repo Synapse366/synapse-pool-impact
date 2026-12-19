@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict')
+const run=require('./engine.js')
+const result=run("50000,1000000,0.3,100,500,5000",null)
+assert.ok(result.length)
+assert.throws(()=>run(''))
+assert.ok(result[2][2]>result[0][2]);assert.equal(run('100,100,0,100')[0][1],50)
